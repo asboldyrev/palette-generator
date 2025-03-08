@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Палитра -->
+  <circle cx="50" cy="50" r="40" fill="white" stroke="#ccc" stroke-width="2"/>
+  <!-- Цветные акценты -->
+  <circle cx="30" cy="40" r="8" fill="#FF5733"/>
+  <circle cx="70" cy="40" r="8" fill="#33FF57"/>
+  <circle cx="40" cy="70" r="8" fill="#3357FF"/>
+  <circle cx="60" cy="70" r="8" fill="#F1C40F"/>
+</svg>

@@ -1,5 +1,6 @@
 import { defineConfig, loadEnv } from 'vite'
 import laravel from 'laravel-vite-plugin'
+import vue from '@vitejs/plugin-vue'
 
 export default defineConfig(({ command, mode }) => {
     const env = loadEnv(mode, process.cwd(), '')
@@ -12,6 +13,14 @@ export default defineConfig(({ command, mode }) => {
                     '/resources/scss/style.scss',
                 ],
                 refresh: true,
+            }),
+            vue({
+                template: {
+                    transformAssetUrls: {
+                        base: null,
+                        includeAbsolute: false,
+                    },
+                },
             }),
         ],
         resolve: {
