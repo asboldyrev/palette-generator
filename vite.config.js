@@ -1,6 +1,5 @@
 import { defineConfig, loadEnv } from 'vite'
 import laravel from 'laravel-vite-plugin'
-import eslint from 'vite-plugin-eslint'
 
 export default defineConfig(({ command, mode }) => {
     const env = loadEnv(mode, process.cwd(), '')
@@ -13,9 +12,6 @@ export default defineConfig(({ command, mode }) => {
                     '/resources/scss/style.scss',
                 ],
                 refresh: true,
-            }),
-            eslint({
-                include: ['**/*.js', '**/*.vue'],
             }),
         ],
         resolve: {
