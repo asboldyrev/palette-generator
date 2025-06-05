@@ -2,13 +2,15 @@
 
 namespace App\Console\Commands;
 
-use App\Models\GeneratedPalette;
-use App\Models\PaletteVariant;
+use App\Models\Image;
+use App\Models\Palette;
+use App\Models\Color;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\DB;
+use Spatie\Color\Hex;
 
 class ImportPalettes extends Command
 {
@@ -156,46 +158,64 @@ class ImportPalettes extends Command
         string $originalImage,
         string $cleanedImage,
         array $paletteImages,
-        array $palette
+        array $colors
     ): void {
         try {
             DB::beginTransaction();
 
-            // Создаем основную модель с правильной датой через связь с пользователем
+            // Создаем основную модель изображения
             $timestamp = Carbon::createFromTimestamp(File::lastModified($directory));
 
-            $generatedPalette = new GeneratedPalette();
-            $generatedPalette->uuid = basename($directory); // Используем UUID из имени директории
-            $generatedPalette->created_at = $timestamp;
-            $generatedPalette->updated_at = $timestamp;
-            $generatedPalette->user()->associate($this->user);
-            $generatedPalette->save();
+            if (Image::where('uuid', basename($directory))->exists()) {
+                $image = Image::where('uuid', basename($directory))->first();
+            } else {
+                $image = new Image();
+                $image->uuid = basename($directory); // Используем UUID из имени директории
+                $image->created_at = $timestamp;
+                $image->updated_at = $timestamp;
+                $image->user()->associate($this->user);
+                $image->save();
+            }
 
             // Добавляем изображения
-            $generatedPalette
+            $image
                 ->copyMedia($originalImage)
                 ->setFileName(get_trans_name_file($originalImage))
                 ->toMediaCollection('default');
 
-            $generatedPalette
+            $image
                 ->copyMedia($cleanedImage)
                 ->setFileName(get_trans_name_file($cleanedImage))
                 ->toMediaCollection('cleaned');
 
             // Создаем варианты палитр
             foreach ($paletteImages as $version => $imagePath) {
-                $variant = new PaletteVariant([
+                $palette = new Palette([
                     'algorithm_name' => $version,
-                    'palette_data' => $palette[mb_strtolower($version)] ?? [],
                 ]);
-                $variant->generatedPalette()->associate($generatedPalette);
-                $variant->save();
+                $palette->image()->associate($image);
+                $palette->save();
 
                 // Добавляем изображение палитры
-                $variant
+                $palette
                     ->copyMedia($imagePath)
                     ->setFileName(get_trans_name_file($imagePath))
                     ->toMediaCollection('default');
+
+                // Создаем и связываем цвета
+                $colors = collect($colors[mb_strtolower($version)] ?? [])
+                    ->map(function ($hex) {
+                        $hex = ltrim($hex, '#');
+                        $hexColor = Hex::fromString('#' . $hex);
+                        $hslColor = $hexColor->toHsl();
+
+                        return Color::firstOrCreate(
+                            ['hex' => $hex],
+                            ['hue' => (int) $hslColor->hue()]
+                        );
+                    });
+
+                $palette->colors()->attach($colors->pluck('id'));
             }
 
             DB::commit();

@@ -5,7 +5,7 @@ namespace App\Http\Resources;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class PaletteVariantResource extends JsonResource
+class PaletteResource extends JsonResource
 {
     /**
      * Transform the resource into an array.
@@ -16,7 +16,7 @@ class PaletteVariantResource extends JsonResource
     {
         return [
             'version' => $this->algorithm_name,
-            'palette_data' => $this->palette_data,
+            'colors' => ColorResource::collection($this->colors),
             'image' => MediaResource::make($this->getMedia('default')->first()),
         ];
     }

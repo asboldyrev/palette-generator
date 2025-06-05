@@ -3,10 +3,11 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 
-class GeneratedPalette extends Model implements HasMedia
+class Image extends Model implements HasMedia
 {
     use InteractsWithMedia;
 
@@ -27,9 +28,9 @@ class GeneratedPalette extends Model implements HasMedia
         return $this->belongsTo(User::class);
     }
 
-    public function variants()
+    public function palettes(): HasMany
     {
-        return $this->hasMany(PaletteVariant::class);
+        return $this->hasMany(Palette::class);
     }
 
     public function registerMediaCollections(): void

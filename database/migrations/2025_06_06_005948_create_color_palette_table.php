@@ -11,12 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('palette_variants', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('generated_palette_id')->constrained()->onDelete('cascade');
-            $table->string('algorithm_name');
-            $table->json('palette_data');
-            $table->timestamps();
+        Schema::create('color_palette', function (Blueprint $table) {
+            $table->foreignId('color_id')->constrained()->onDelete('cascade');
+            $table->foreignId('palette_id')->constrained()->onDelete('cascade');
         });
     }
 
@@ -25,6 +22,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('palette_variants');
+        Schema::dropIfExists('color_palette');
     }
 };
