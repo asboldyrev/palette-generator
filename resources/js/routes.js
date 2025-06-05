@@ -12,6 +12,11 @@ export default [
                 name: 'index'
             },
             {
+                path: 'palette/:uuid',
+                component: HubPalette,
+                name: 'palette'
+            },
+            {
                 path: 'create',
                 component: CreatePalette,
                 name: 'create'
