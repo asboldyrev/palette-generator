@@ -18,7 +18,9 @@ class ImageResources extends JsonResource
             'uuid' => $this->uuid,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
-            'palettes' => PaletteResource::collection($this->palettes()->with('colors')->orderBy('algorithm_name')->get()),
+            'palettes' => $this->whenLoaded('palettes', function () {
+                return PaletteResource::collection($this->palettes()->with('colors')->orderBy('algorithm_name')->get());
+            }),
             'default_image' => MediaResource::make($this->getMedia('default')->first()),
             'cleaned_image' => MediaResource::make($this->getMedia('cleaned')->first()),
         ];

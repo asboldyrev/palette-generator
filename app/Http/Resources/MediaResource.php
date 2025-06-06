@@ -15,9 +15,9 @@ class MediaResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'url' => $this->getUrl(),
-            'created_at' => $this->created_at,
-            'updated_at' => $this->updated_at,
+            'url' => $this->resource->getUrl(),
+            'created_at' => $this->resource->created_at,
+            'updated_at' => $this->resource->updated_at,
         ];
     }
 }

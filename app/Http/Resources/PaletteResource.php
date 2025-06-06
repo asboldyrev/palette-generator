@@ -15,9 +15,13 @@ class PaletteResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
+            'id' => $this->id,
             'version' => $this->algorithm_name,
             'colors' => ColorResource::collection($this->colors),
-            'image' => MediaResource::make($this->getMedia('default')->first()),
+            'palette_image' => MediaResource::make($this->getMedia('default')->first()),
+            'image' => $this->whenLoaded('image', function () {
+                return ImageResources::make($this->image);
+            }),
         ];
     }
 }

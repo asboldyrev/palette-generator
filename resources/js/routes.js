@@ -1,7 +1,7 @@
 import HubPalette from '@app/pages/HubPalette.vue'
 import CreatePalette from '@app/pages/CreatePalette.vue'
 import Help from '@app/pages/Help.vue'
-
+import Palette from '@app/pages/Palette.vue'
 export default [
     {
         path: '/',
@@ -12,8 +12,8 @@ export default [
                 name: 'index'
             },
             {
-                path: 'palette/:uuid',
-                component: HubPalette,
+                path: 'palette/:palette',
+                component: Palette,
                 name: 'palette'
             },
             {
