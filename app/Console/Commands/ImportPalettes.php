@@ -203,7 +203,7 @@ class ImportPalettes extends Command
                     ->toMediaCollection('default');
 
                 // Создаем и связываем цвета
-                $colors = collect($colors[mb_strtolower($version)] ?? [])
+                $db_colors = collect($colors[mb_strtolower($version)] ?? [])
                     ->map(function ($hex) {
                         $hex = ltrim($hex, '#');
                         $hexColor = Hex::fromString('#' . $hex);
@@ -215,7 +215,7 @@ class ImportPalettes extends Command
                         );
                     });
 
-                $palette->colors()->attach($colors->pluck('id'));
+                $palette->colors()->attach($db_colors->pluck('id'));
             }
 
             DB::commit();
