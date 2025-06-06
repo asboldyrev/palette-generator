@@ -2,10 +2,18 @@
 
 use App\Http\Resources\PaletteResource;
 use App\Models\Palette;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-Route::post('palettes', function () {
-    $palettes = Palette::with('colors')->latest()->paginate(18);
+Route::post('palettes', function (Request $request) {
+    $query = Palette::with('colors');
+
+    if (!is_null($request->hue['min']) && !is_null($request->hue['max'])) {
+        $query->whereHas('colors', fn($query) => $query->whereBetween('hue', array_values($request->hue)));
+    }
+
+    $palettes = $query->latest()->paginate(18);
+
     return PaletteResource::collection($palettes);
 });
 
