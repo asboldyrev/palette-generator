@@ -6,9 +6,10 @@
             :class="{ 'is-active': color?.hex === _color.hex }"
             v-for="_color in colors"
             :key="_color.hex"
-            :style="{ backgroundColor: _color.hex }"
+            :style="{ backgroundColor: _color.hex, color: _color.textColor }"
             @click="handleColorSelected(_color)"
-        ></div>
+            :title="_color.name"
+        >{{ _color.name }}</div>
     </div>
 </template>
 
@@ -54,14 +55,14 @@
     }
 
     .color-select__item {
-        width: 32px;
         height: 32px;
-        border-radius: 50%;
+        border-radius: 18px;
         display: inline-block;
         cursor: pointer;
+        padding: 4px 8px;
 
         &.is-active {
-            border: 2px solid #000000;
+            outline: 2px solid #000000;
         }
     }
 </style>
